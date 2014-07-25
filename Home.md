@@ -1,4 +1,3 @@
-
 # PubMed2Go
 
 
@@ -137,7 +136,7 @@ These are the packages that need to be installed to use PubMed2Go:
 
 - Start loading the data from PubMed into your PostgreSQL database:
 
-    - ./create_database.sh \<path/to/input/files\> \<optional: database name\> \<optional: # processors\>
+    - ./create_database.sh \<path/to/input/files\> \<optional: database name\> \<optional: # processors\> \<optional: "noTables" if complete PostgreSQL schema already exists\>
 
     - The default database name is "pancreatic_cancer_db" and the default number of processors is 2. If you only want to change the number of processors, you also have to enter the database name keeping the order of parameters as it is shown.
 
@@ -147,7 +146,9 @@ These are the packages that need to be installed to use PubMed2Go:
 
         - If you get an error concerning too many database connections, activate the sleep command in line 77 and 79 in "create_database.sh" that is commented out. Sometimes the database connections are closed by the programme, but still remain open for some seconds, preventing the new programme to open a connection. You can also increase the number of possible connections to your PostgreSQL server that can be opened (Ubuntu: "max_connections = \<type in number\>" in "/etc/postgresql/\<version number\>/main/postgresql.conf").
 
-        - If you want to rebuild the database, but it is already created, you do not need to delete it and recreate it, again. You will only receive an error, because the schema "pubmed" already exists, but the data inside this schema will be deleted before new XML files will be inserted by "create_database.sh".
+- While running the script "create_database.sh", you will be asked once for the password "parser" referring to the PostgreSQL user "parser". If you want to load new data into the database, but it is already created, you do not need to delete it and recreate it, again. The data inside this schema will be deleted before new XML files will be inserted. Just change your command like this:
+
+        - ./create_database.sh data/pancreatic_cancer pancreatic_cancer_db 4 noTables
 
     - For one file with around 230 MB this takes around 10 min (only one processor can be used). For the same amount of data split into files with only 100 PubMed-IDs (use "generate_efetch.py") it takes around 3 min with 4 processors (2,83 GHz and 8 GB RAM).
 
