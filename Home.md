@@ -1,9 +1,7 @@
 # PubMed2Go
 
 
-
-## Requirements
-
+## Introduction
 
 - PubMed2Go processes XML files that can be downloaded from NCBI and builds up a PostgreSQL database containing all abstracts of the data set (no full texts).
 
@@ -11,43 +9,92 @@
 
 - It is scalable to your system requirements using multiprocessing and can be modified easily to your personal needs.
 
-- This documentation refers to a text mining example using the disease pancreatic cancer. It contains many small examples how to use PostgreSQL and Xapian as well as connecting both with small Python programmes. The default values in the scripts refer to the parameters given here, but all of them can be changed by the user. 
+- This documentation refers to a text mining example using the disease pancreatic cancer. It contains many examples how to use PostgreSQL and Xapian as well as connecting both with small Python programmes. The default values in the scripts refer to the parameters given here, but all of them can be changed by the user. 
 
 - If the examples from this documentations are used, there will be around 670 MB of disk space needed. There are no other hardware requirements.
 
 - Start by copying the whole project folder from GitHub to your local disk.
 
 
-### Ubuntu
+## Download a Data Set
+
+- Type in the following URL into your browser and search for "pancreatic cancer":
+
+    - http://www.ncbi.nlm.nih.gov/pubmed/
+
+    - The quote signs are important for the exact search.
+
+    - Click on "Send to:" and "File" and select "XML".
+
+    - 10th July 2014: 21482 PubMed-IDs
+
+        - Some PubMed-IDs might change over time. Even for the given example list of PubMed-IDs for this documentation in "data/pubmed_result.txt" it is possible, that you receive another number of downloaded publications in your XML files as well as different outcomes in the ongoing analyes.
+
+    - The download of around 230 MB can take up to one hour depending on the time of day and internet connection. 
+
+- Another possibility is to download PubMed articles with EFetch:
+
+    - How to build a query:
+
+        - http://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.EFetch
+
+        - http://www.ncbi.nlm.nih.gov/books/NBK25501/
+
+    - You can also download only the PubMed-ID list from your browser by selecting "PMID List" instead of "XML" and then use EFetch (tested only on Ubuntu):
+
+        - Change into the directory "data" in your command-line and type in "python generate_efetch.py". It will build the script "efetch.sh" which generates XML files with 100 PubMed-IDs in each document.
+
+        - The standard input filename is "pubmed_result.txt" and the block size of PubMed-IDs for one XML file is 100, but this can be changed. Type in "python generate_efetch.py -h" to show adjustable parameters.
+
+        - If you want to specify the name of the directory where the XML files should be saved, use parameter "-d" and create this folder manually before.
+
+        - The file "data/pubmed_result.txt" contains 21482 PubMed-IDs and the first 100 PubMed-IDs are saved in "data/pancreatic_cancer_example/medline_00000000.xml" as an example.
+
+        - Make "efetch.sh" executable with "chmod +x efetch.sh" in the command-line and run it in a folder of your choice by typing in "./efetch.sh".
+
+        - This will be faster than using the browser to download a single XML file and it has the advantage of using multiprocessing in the next step as the script generates XML files with 100 titles in each document. The command also works with blocks of 500 PubMed-IDs, but not 1000.
+
+- It is also possible to download the whole PubMed via license:
+
+    - http://www.nlm.nih.gov/databases/journal.html
+
+    - http://www.nlm.nih.gov/bsd/licensee/2014_stats/baseline_doc.html
+
+- You can insert the XML files in an extra directory in your project folder "data" or somewhere else. The only important thing is to use only one type of topic or XML files in one folder, because the programme will insert all files of type XML in a directory into the database given (next step).
 
 
-These are the packages that need to be installed to use PubMed2Go:
+## Installation
 
-- python>=2.7.3
 
-- postgresql>=8.4
+### Operating System
 
-- python-xappy>=0.5
+- PubMed2Go was tested on Ubuntu and Fedora.
 
-- apt-xapian-index>=0.44
+#### Ubuntu
 
-- python-xapian>=1.2.8
+- These are the packages that need to be installed to use PubMed2Go:
 
-- python-sqlalchemy>=0.9.7
+    - python>=2.7.3
 
-- python-psycopg2>=2.4.5 (dependency from SQLAlchemy)
+    - postgresql>=8.4
 
-- To install, the following command can be used in the Ubuntu terminal:
+    - python-xappy>=0.5
 
-    - "sudo apt-get install"
+    - python-xapian>=1.2.8
+
+    - python-sqlalchemy>=0.9.7
+
+    - python-psycopg2>=2.4.5 (dependency from SQLAlchemy)
+
+    - To install, the following command can be used in the Ubuntu terminal:
+
+        - "sudo apt-get install"
 
 - If you use an older Ubuntu version, you can use "pip" to upgrade your package versions specifically for your user name, e.g.:
 
     - "sudo pip install sqlalchemy --upgrade"
 
-
-### Fedora
-
+#### Fedora
 
 - This section describes how to install required packages and how to adjust PostgreSQL settings in Fedora.
 
@@ -86,19 +133,13 @@ These are the packages that need to be installed to use PubMed2Go:
         - If "trust" is used instead of "ident", you are allowed to use a password. "0.0.0.0" means that all machines are allowed to login. That means, if you want to customise which server has to reach the database, you can control it here.
 
 
-### Windows
+### Creation of PostgreSQL superuser
 
+- If there is not yet a superuser for the PostgreSQL database, create one with the name of your local account
 
-- \<will follow soon\>
+    - "sudo -u postgres createuser \--superuser \<user_name\>"
 
-## Creation of PostgreSQL superuser
-
-
-- If there is not yet a superuser for the PostgreSQL database, create one with the name of your local account:
-
-    - sudo -u postgres createuser \--superuser \<user_name\>
-
-    - sudo -u \<user_name\> psql template1
+    - "sudo -u \<user_name\> psql template1"
     
        - \\password \<press enter, type in password, and press enter, again\>
 
@@ -106,73 +147,78 @@ These are the packages that need to be installed to use PubMed2Go:
 
 - Now, you can connect to the standard PostgreSQL database "postgres" with PGAdmin3 or via command-line:
 
-    - psql -h localhost -d postgres -U \<user_name\>
+    - "psql -h localhost -d postgres -U \<user_name\>"
 
 
+### Installation with Docker
 
-## Download a Data Set
+- Docker is similar to a virtual machine,  but it is easier to deploy and more efficient. It was tested in Ubuntu and Windows.
 
+- You can use the PubMed2Go image to create a PostgreSQL relational database and a Xapian full text index without installing the packages mentioned above in basically two steps.
 
-- Type in the following URL into your browser and search for "pancreatic cancer":
+- Install Docker - it was tested on Ubuntu:
 
-    - http://www.ncbi.nlm.nih.gov/pubmed/
+    - https://docs.docker.com/installation/ubuntulinux/#ubuntu-precise-1204-lts-64-bit
 
-    - The quote signs are important for the exact search.
+    - There are many different operating systems supported:
 
-    - Click on "Send to:" and "File" and select "XML".
+        - https://docs.docker.com/installation/#installation
 
-    - 10th July 2014: 21482 PubMed-IDs
+- Run Docker with the PubMed2Go image:
 
-        - Some PubMed-IDs might change over time. Even for the given example list of PubMed-IDs for this documentation in "data/pubmed_result.txt" it is possible, that you receive another number of downloaded publications in your XML files as well as different outcomes in the ongoing analyes.
+    - Create a folder on your local disk with a name of your choice.
 
-    - The download of around 230 MB can take up to one hour depending on the time of day and internet connection. 
+    - Go into that folder and create a directory "import_data".
 
-- Another possibility is to download PubMed articles with EFetch:
+    - Copy you XML files downloaded from PubMed into the directory "import_data".
 
-    - How to build a query:
+    - Open a terminal and type in this command:
 
-        - http://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.EFetch
+        - "sudo docker run -d -v /home/\<user_name\>/\<folder_of_your_choice\>/:/export/ -p 9999:5432 bgruening/pubmed2go"
 
-        - http://www.ncbi.nlm.nih.gov/books/NBK25501/
+        - This will create the PostgreSQL folder as well as the full text index database folder within the \<folder_of_your_choice\>.
 
-    - You can also download only the PubMed-ID list from your browser by selecting "PMID List" instead of "XML" and then use EFetch (tested only on Ubuntu):
+        - You can see that Docker is running by typing in "sudo docker ps". This will show a randomly generated name for your process.
 
-        - Change into the directory "data" in your command-line and type in "python generate_efetch.py". It will build the script "efetch.sh" which generates XML files with 100 PubMed-IDs in each document.
+        - Stopping Docker is possible by doing "sudo docker stop \<name\>".
 
-        - The standard input filename is "pubmed_result.txt" and the block size of PubMed-IDs for one XML file is 100, but this can be changed. Type in "python generate_efetch.py -h" to show adjustable parameters.
+        - Docker maps your PosgreSQL port "5432" to the port "9999". Now, you can connect to your database with PGAdmin via "localhost", port "9999" and user "parser" with password "parser". If you want to connect via command-line, use this command:
 
-        - If you want to specify the name of the directory where the XML files should be saved, use parameter "-d" and create this folder manually before.
+            - "psql -h localhost -U parser -p 9999 -d pubmed"
 
-        - The file "data/pubmed_result.txt" contains 21482 PubMed-IDs and the first 100 PubMed-IDs are saved in "data/pancreatic_cancer_example/medline_00000000.xml" as an example.
+        - If you have created another folder with a name \<folder_of_your_choice\> and the directory "import_data", you can create another database on port "9998" and another full text index with different data there:
 
-        - Make "efetch.sh" executable with "chmod +x efetch.sh" in the command-line and run it in a folder of your choice by typing in "./efetch.sh".
+            - "sudo docker run -d -v /home/\<user_name\>/\<folder_of_your_choice\>/:/export/ -p 9998:5432 bgruening/pubmed2go"
 
-        - This will be faster than using the browser to download a single XML file and it has the advantage of using multiprocessing in the next step as the script generates XML files with 100 titles in each document. The command also works with blocks of 500 PubMed-IDs, but not 1000.
+        - In case of replacing or creating a database on a port that is already used, delete the complete directory \<folder_of_your_choice\> and repeat the configuration steps.
 
-- It is also possible to download the whole MEDLINE/PubMed via license:
+- You do not have to have a PostgreSQL installation on your operating system if docker is running in background. Restart a closed session on port "9999" with the command:
 
-    - http://www.nlm.nih.gov/databases/license/license.html
+    - "sudo docker run -d -v /home/\<user_name\>/\<folder_of_your_choice\>/:/export/ -p 9999:5432 bgruening/pubmed2go"
 
-    - http://www.nlm.nih.gov/bsd/licensee/2013_stats/baseline_doc.html
+- It is not recommended to run the PubMed2Go examples or to develop new scripts within the Docker container. If you want to modify the image, use the Docker documentation and this repository:
 
-- You can insert the XML files in an extra directory in your project folder "data" or somewhere else. The only important thing is to use only one type of topic or XML files in one folder, because the programme will insert all files of type XML in a directory into the database given (next step).
+    - https://github.com/bgruening/docker-recipes/tree/master/pubmed2go
+
+- If you want to try the examples given in the section 5 and 6, copy the Xapian directory from the \<folder_of_your_choice\> into the folder "PubMed2Go/full_text_index/xapian/" from "https://github.com/KerstenDoering/PubMed2Go" and run the Docker container in background. You can completely skip section 4.
+
+- You can connect to PostgreSQL and Xapian with the programming language of your choice or follow the Python examples given in this documentation. If you want to develop your own text mining pipelines based on your data set of choice, you will have to install the required libraries on your operating system.
 
 
 ## Build up a Relational Database in PostgreSQL
 
-
 - Open a Terminal and type in:
 
-    - psql template1
+    - "psql template1"
 
-- Now enter the following commands into psql prompt to create a database and and a standard user:
+- Enter the following commands into psql prompt to create a database, the schema "pubmed", and a standard user "parser". It is important to write the user "parser" in single quotes in the creation step:
 
-    - CREATE USER parser WITH PASSWORD 'parser'; <parser in single quotes>
-    
+    - CREATE USER parser WITH PASSWORD 'parser'; 
+
     - CREATE DATABASE pancreatic_cancer_db;
-    
+
     - GRANT ALL PRIVILEGES ON DATABASE pancreatic_cancer_db to parser;
-    
+
     - \\q
 
 - Now you can create a schema "pubmed" as user "parser". You will be asked to enter your password "parser" here:
@@ -210,9 +256,7 @@ These are the packages that need to be installed to use PubMed2Go:
 - Now, a schema "pubmed" exists in your database "pancreatic_cancer_db" that contains all abstracts, titles, authors, etc. More information will be given in section 5, containing SQL queries and small programming examples.
 
 
-
 ## Build up a Full Text Index with Xapian and Search It
-
 
 - The results from this section can be found in "full_text_index/results/results_from_documentation/".
 
@@ -230,7 +274,9 @@ These are the packages that need to be installed to use PubMed2Go:
 
         - http://www.nlm.nih.gov/bsd/licensee/2014_stats/baseline_med_filecount.html
 
-    - After completing the step of generating the full text index, the programme searches it the synonyms given in "synonyms/pancreatic_cancer.txt".
+    - After completing the step of generating the full text index, the programme searches it with the synonyms given in "synonyms/pancreatic_cancer.txt".
+
+        - This file contains manually chosen names of drugs, genes, proteins, and diseases related to pancreatic cancer.
 
     - The output in the command-line shows how many PubMed-IDs are indexed (21482) and how many synonyms are searched (86).
 
@@ -241,6 +287,8 @@ These are the packages that need to be installed to use PubMed2Go:
     - If you just want to index your XML files, type in "python RunXapian.py -x -f". (Parameter "-f" turns off the search function of the programme, default is "True".) 
 
     - If you just want to search your synonyms, type in "python RunXapian.py" (Parameter "-x" turns on the indexing step, default is "False".)
+
+    - The default location for your full text index database folder is "PubMed2Go/full_text_index/xapian/\<xapian2014\>". You can change this location by using the parameter "-p".
 
 - For the given example, 9299 lines were generated in "results.csv". Run "python summary.py" to get two CSV files in directory "results". If you have chosen another filename as output from "RunXapian.py", you can do "python summary.py -f \<name_of_input_file.csv\>":
 
@@ -254,7 +302,7 @@ These are the packages that need to be installed to use PubMed2Go:
 
     - Other diseases related to pancreatic cancer have been taken the text given on OMIM, too.
 
-    - "counts_results.csv" shows how many synonyms were found (descending - 64 lines, meaning 64 from a total of 86 search terms). The alternative input filename will be "counts_<input_file.csv>".
+    - "counts_results.csv" shows how many synonyms were found (descending - 64 lines, meaning 64 from a total of 86 search terms). The alternative input filename will be "counts_\<input_file.csv\>".
 
         - Taking into account the drugs, gemcitabine shows the most hits (2644). Erlotinib was found in 280 publications. Other approved drugs like WF10 and hydroxocobalamin were not found. Many investigational drugs were found 1-10 times: R115777, G17DT, hedgehog pathway inhibitor, imexon, GV1001, RP101, MGI-114, and PX-12. No other substances given on DrugBank were identified in this data set.
 
@@ -271,13 +319,10 @@ These are the packages that need to be installed to use PubMed2Go:
     - xapian-compact -m  \<all input directories to be compressed, separated by space\> \<name of outcoming folder with complete database\>
 
 
-
 ## Examples for Connecting Full Text Search and Selection of Data from PostgreSQL
 
 
-
 ### Xapian
-
 
 - Use the following scripts to work with the functions OR, AND, NEAR, ADJ, NOT, and phrase search in Xapian and have a look at the HTML output files. As the number of PubMed-IDs increases continuously, the resulting numbers in this documentation can be seen as a reference point for the given query "pancreatic cancer". Having a look at these scripts as well as "RunXapian.py" can be useful to build your own modified queries. There is also a small note in "full_text_index/xapian/readme.txt".
 
@@ -314,7 +359,6 @@ These are the packages that need to be installed to use PubMed2Go:
 
 
 ### PostgreSQL
-
 
 - Type in these SQL queries in PGAdmin3 or in the PostgreSQL shell to get familiar with the schema "pubmed":
 
@@ -355,9 +399,7 @@ These are the packages that need to be installed to use PubMed2Go:
         - select count (*) from pubmed.tbl_author where last_name = 'Iswanto'; \-- 1 line
 
 
-
 ### PostgreSQL and Xapian
-
 
 - The results of this subsection can be found in "full_text_index/results/results_from_documentation/".
 
@@ -393,7 +435,6 @@ These are the packages that need to be installed to use PubMed2Go:
 
 
 ## Contact
-
 
 - Please, write an e-mail, if you have questions, feedback, improvements, or new ideas:
 
