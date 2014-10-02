@@ -156,9 +156,9 @@
 
 - You can use the PubMed2Go image to create a PostgreSQL relational database and a Xapian full text index without installing the packages mentioned above in basically two steps.
 
-- Install Docker - it was tested on Ubuntu:
+- Install Docker - it was tested on Ubuntu (64-bit required):
 
-    - https://docs.docker.com/installation/ubuntulinux/#ubuntu-precise-1204-lts-64-bit
+    - https://docs.docker.com/installation/ubuntulinux/
 
     - There are many different operating systems supported:
 
