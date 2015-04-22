@@ -458,11 +458,11 @@
 
     - For the first plot given here, use the command "python create_word_cloud.py -i counts_search_terms_log.csv -o cloud_search_terms.png".
 
-    ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_search_terms_700_w.png)
+![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_search_terms_700_w.png)
 
     - For the next figure, run "python create_word_cloud.py -i counts_surrounding_words_log.csv -o cloud_surrounding_words.png".
 
-        ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_surrounding_words_500_w.png)
+![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_surrounding_words_500_w.png)
 
     - The word clouds will look different every time the script is used.
 
@@ -479,7 +479,7 @@
 
     - The plot was inspired by an example given in the Matplotlib documentation (http://matplotlib.org/examples/pie_and_polar_charts/pie_demo_features.html).
 
-    ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/pie_chart_countries_publications_700_w.png)
+![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/pie_chart_countries_publications_700_w.png)
 
 
 ## Examples for Using BioC and PubTator
