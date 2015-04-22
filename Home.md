@@ -446,38 +446,38 @@
 
 ### Word Cloud
 
-    - The word clouds generated here are based on the modified Xapian full text version searching only PubMed titles and abstract texts. Therefore, the files "RunXapian.py" and "SynonymParser.py" as well as the folder "synonyms" need to be copied from the folder "full_text_index" to the folder "full_text_index_title_text". The directories "xapian" and "results" have to be created, too. Afterwards, the command "python RunXapian.py -x" can be used, again. The numbers described in the last sections can differ slightly from the results generated here. The command "python summary.py" also has to executed.
+- The word clouds generated here are based on the modified Xapian full text version searching only PubMed titles and abstract texts. Therefore, the files "RunXapian.py" and "SynonymParser.py" as well as the folder "synonyms" need to be copied from the folder "full_text_index" to the folder "full_text_index_title_text". The directories "xapian" and "results" have to be created, too. Afterwards, the command "python RunXapian.py -x" can be used, again. The numbers described in the last sections can differ slightly from the results generated here. The command "python summary.py" also has to executed.
 
-    - At first, the list of the 50 most frequently occurring words that were generated with "python summary.py" needs to be extracted in logarithmic scale to visualise the search terms appropriately. In the directory "PubMed2Go/plots/word_cloud", run the script "get_search_terms_log.py" to get the output file "counts_search_terms_log.csv". The highest frequency is shown by the small molecule gemcitabine. The parameter "-h" shows available parameters.
+- At first, the list of the 50 most frequently occurring words that were generated with "python summary.py" needs to be extracted in logarithmic scale to visualise the search terms appropriately. In the directory "PubMed2Go/plots/word_cloud", run the script "get_search_terms_log.py" to get the output file "counts_search_terms_log.csv". The highest frequency is shown by the small molecule gemcitabine. The parameter "-h" shows available parameters.
 
-    - The second step in this example is to find the 50 most frequently co-occurring words in texts that contain the search term gemcitabine. This can be done by running the command "python generate_surrounding_words_log.py". The stop word list that is used by this script was referenced by Hettne et al. [A dictionary to identify small molecules and drugs in free text. Bioinformatics. 2009 Nov 15;25(22):2983-91. doi: 10.1093/bioinformatics/btp535.]. It is provided in the folder "blacklist". Have a look at the links given in "stop_words.txt". These stop words were used to filter out terms with a very high frequency that have no substantial meaning for the content analysed. The numbers in the ouput file "counts_surrounding_words_log.csv" are given in logarithmic scale, too. 
+- The second step in this example is to find the 50 most frequently co-occurring words in texts that contain the search term gemcitabine. This can be done by running the command "python generate_surrounding_words_log.py". The stop word list that is used by this script was referenced by Hettne et al. [A dictionary to identify small molecules and drugs in free text. Bioinformatics. 2009 Nov 15;25(22):2983-91. doi: 10.1093/bioinformatics/btp535.]. It is provided in the folder "blacklist". Have a look at the links given in "stop_words.txt". These stop words were used to filter out terms with a very high frequency that have no substantial meaning for the content analysed. The numbers in the ouput file "counts_surrounding_words_log.csv" are given in logarithmic scale, too. 
 
-    - The plot can be genrated with the package "PyTagCloud". Please, follow the installation instructions on this GitHub page:
+- The plot can be genrated with the package "PyTagCloud". Please, follow the installation instructions on this GitHub page:
 
-        - https://github.com/atizo/PyTagCloud
+    - https://github.com/atizo/PyTagCloud
 
-    - For the first plot given here, use the command "python create_word_cloud.py -i counts_search_terms_log.csv -o cloud_search_terms.png".
+- For the first plot given here, use the command "python create_word_cloud.py -i counts_search_terms_log.csv -o cloud_search_terms.png".
 
 ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_search_terms_700_w.png)
 
-    - For the next figure, run "python create_word_cloud.py -i counts_surrounding_words_log.csv -o cloud_surrounding_words.png".
+- For the next figure, run "python create_word_cloud.py -i counts_surrounding_words_log.csv -o cloud_surrounding_words.png".
 
 ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_surrounding_words_500_w.png)
 
-    - The word clouds will look different every time the script is used.
+- The word clouds will look different every time the script is used.
 
 
 ### Pie Chart
 
-    - In this subsection, the library "matplotlib" is needed to generate a pie chart. You can install it with the command "sudo apt-get install python-matplotlib".
+- In this subsection, the library "matplotlib" is needed to generate a pie chart. You can install it with the command "sudo apt-get install python-matplotlib".
 
-    - By running "python pie_chart_countries.py", the picture "pie_chart_countries_publications.png" is produced from the input file "countries_pancreatic_cancer.csv".
+- By running "python pie_chart_countries.py", the picture "pie_chart_countries_publications.png" is produced from the input file "countries_pancreatic_cancer.csv".
 
-    - To get the CSV file, you need to connect to your database, e.g. with "psql -h localhost -d pancreatic_cancer_db -U parser" and type in "\\COPY (SELECT fk_pmid, LOWER(country) FROM pubmed.tbl_medline_journal_info WHERE country IS NOT NULL ORDER BY country ASC) TO \'countries_pancreatic_cancer.csv\' DELIMITER \',\'".
+- To get the CSV file, you need to connect to your database, e.g. with "psql -h localhost -d pancreatic_cancer_db -U parser" and type in "\\COPY (SELECT fk_pmid, LOWER(country) FROM pubmed.tbl_medline_journal_info WHERE country IS NOT NULL ORDER BY country ASC) TO \'countries_pancreatic_cancer.csv\' DELIMITER \',\'".
 
-    - The script calculates the percentages of country names in which the journals given in the PostgreSQL database are published. Fractions below 2 % are summarised to "Others". 
+- The script calculates the percentages of country names in which the journals given in the PostgreSQL database are published. Fractions below 2 % are summarised to "Others". 
 
-    - The plot was inspired by an example given in the Matplotlib documentation (http://matplotlib.org/examples/pie_and_polar_charts/pie_demo_features.html).
+- The plot was inspired by an example given in the Matplotlib documentation (http://matplotlib.org/examples/pie_and_polar_charts/pie_demo_features.html).
 
 ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/pie_chart_countries_publications_700_w.png)
 
