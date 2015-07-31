@@ -537,7 +537,7 @@
 
     - The user can store his own list of PubMed-IDs in "pmid_list.txt" or create a new file. This user-provided list of PubMed-IDs can be loaded with the parameter "-i".
 
-    - New PubMed-IDs can be selected from the PubMed2Go PostgreSQL tables, e.g. pubmed.tbl_abstract, pubmed.tbl_medline_citation, or pubmed.table tbl_mesh_heading.
+    - New PubMed-IDs can be selected from the PubMed2Go PostgreSQL tables, e.g. pubmed.tbl_abstract, pubmed.tbl_medline_citation, or pubmed.tbl_mesh_heading.
 
 - This script also uses the file "BioC.dtd", which defines the structure of the XML file (taken from https://github.com/2mh/PyBioC).  Additionally, the file "Explanation.key" describes the semantics used for the annotations. In this example, MeSH terms are added as annotation XML elements to the basic BioC XML structure.
 
