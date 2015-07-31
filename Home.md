@@ -481,7 +481,7 @@
 
 - In this subsection, the library "matplotlib" is needed to generate a pie chart. You can install it with the command "sudo apt-get install python-matplotlib".
 
-    - In Ubuntu, this library can be installed it with the command "sudo apt-get install python-matplotlib".
+    - In Ubuntu, this library can be installed with the command "sudo apt-get install python-matplotlib".
 
     - In Fedora 22, the command "dnf install python-matplotlib" can be used and in case of older Fedora versions, the command "yum install python-matplotlib".
 
