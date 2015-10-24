@@ -141,17 +141,17 @@
 
 - If there is not yet a superuser for the PostgreSQL database, create one with the name of your local account
 
-    - "sudo -u postgres createuser \--superuser \<user_name\>"
+    - "sudo -u postgres createuser --superuser <user_name>"
 
-    - "sudo -u \<user_name\> psql template1"
+    - "sudo -u <user_name> psql template1"
     
-       - \\password \<press enter, type in password, and press enter, again\>
+       - password <press enter, type in password, and press enter, again>
 
-       - \\q
+       - q
 
 - Now, you can connect to the standard PostgreSQL database "postgres" with PGAdmin3 or via command-line:
 
-    - "psql -h localhost -d postgres -U \<user_name\>"
+    - "psql -h localhost -d postgres -U <user_name>"
 
 
 ### Installation with Docker
@@ -178,35 +178,35 @@
 
     - Open a terminal and type in this command:
 
-        - "sudo docker run -d -v /home/\<user_name\>/\<folder_of_your_choice\>/:/export/ -p 9999:5432 bgruening/pubmed2go"
+        - "sudo docker run -d -v /home/<user_name>/<folder_of_your_choice>/:/export/ -p 9999:5432 bgruening/pubmed2go"
 
-        - This will create the PostgreSQL folder as well as the full text index database folder within the \<folder_of_your_choice\>.
+        - This will create the PostgreSQL folder as well as the full text index database folder within the <folder_of_your_choice>.
 
         - You can see that Docker is running by typing in "sudo docker ps". This will show a randomly generated name for your process.
 
-        - Stopping Docker is possible by doing "sudo docker stop \<name\>".
+        - Stopping Docker is possible by doing "sudo docker stop <name>".
 
         - Docker maps your PosgreSQL port "5432" to the port "9999". Now, you can connect to your database with PGAdmin via "localhost", port "9999" and user "parser" with password "parser". If you want to connect via command-line, use this command:
 
             - "psql -h localhost -U parser -p 9999 -d pubmed"
 
-        - If you have created another folder with a name \<folder_of_your_choice\> and the directory "import_data", you can create another database on port "9998" and another full text index with different data there:
+        - If you have created another folder with a name <folder_of_your_choice> and the directory "import_data", you can create another database on port "9998" and another full text index with different data there:
 
-            - "sudo docker run -d -v /home/\<user_name\>/\<folder_of_your_choice\>/:/export/ -p 9998:5432 bgruening/pubmed2go"
+            - "sudo docker run -d -v /home/<user_name>/<folder_of_your_choice>/:/export/ -p 9998:5432 bgruening/pubmed2go"
 
-        - In case of replacing or creating a database on a port that is already used, delete the complete directory \<folder_of_your_choice\> and repeat the configuration steps.
+        - In case of replacing or creating a database on a port that is already used, delete the complete directory <folder_of_your_choice> and repeat the configuration steps.
 
 - You can connect to PostgreSQL and Xapian with the programming language of your choice or follow the Python examples given in this documentation. If you want to develop your own text mining pipelines based on your data set of choice, you will have to install the required libraries on your operating system.
 
 - This also means that you need a default PostgreSQL installation on your operating system. Restart a closed Docker session on port "9999" with the command:
 
-    - "sudo docker run -d -v /home/\<user_name\>/\<folder_of_your_choice\>/:/export/ -p 9999:5432 bgruening/pubmed2go"
+    - "sudo docker run -d -v /home/<user_name>/<folder_of_your_choice>/:/export/ -p 9999:5432 bgruening/pubmed2go"
 
 - It is not recommended to run the PubMed2Go examples or to develop new scripts within the Docker container. If you want to modify the image, use the Docker documentation and this repository:
 
     - https://github.com/bgruening/docker-recipes/tree/master/pubmed2go
 
-- If you want to try the examples given in the section 5 and 8, copy the Xapian directory from the \<folder_of_your_choice\> into the folder "PubMed2Go/full_text_index/xapian/" from "https://github.com/KerstenDoering/PubMed2Go" and run the Docker container in background. You can completely skip section 4.
+- If you want to try the examples given in the section 5 and 8, copy the Xapian directory from the <folder_of_your_choice> into the folder "PubMed2Go/full_text_index/xapian/" from "https://github.com/KerstenDoering/PubMed2Go" and run the Docker container in background. You can completely skip section 4.
 
 
 ## Build up a Relational Database in PostgreSQL
@@ -223,7 +223,7 @@
 
     - GRANT ALL PRIVILEGES ON DATABASE pancreatic_cancer_db to parser;
 
-    - \\q
+    - q
 
 - Now you can create a schema "pubmed" as user "parser". You will be asked to enter your password "parser" here:
 
@@ -253,7 +253,7 @@
 
         - "python PubMedParser.py -i data/pancreatic_cancer/ -d pancreatic_cancer_db -p 3"
 
-    - If you receive an error concerning too many database connections, make sure that you use the latest version of SQLAlchemy. In earlier versions, sometimes the database connections were closed by the programme, but still remained open for some seconds, preventing the new programme to open a new connection. You can also increase the number of possible connections to your PostgreSQL server that can be opened (Ubuntu: "max_connections = \<type in number\>" in "/etc/postgresql/\<version number\>/main/postgresql.conf").
+    - If you receive an error concerning too many database connections, make sure that you use the latest version of SQLAlchemy. In earlier versions, sometimes the database connections were closed by the programme, but still remained open for some seconds, preventing the new programme to open a new connection. You can also increase the number of possible connections to your PostgreSQL server that can be opened (Ubuntu: "max_connections = <type in number>" in "/etc/postgresql/<version number>/main/postgresql.conf").
 
     - For one file with around 272 MB this takes around 10 min (only one processor can be used). For the same amount of data split into files with only 100 PubMed-IDs (use "generate_efetch.py") it takes around 3 min with 4 processors (2,83 GHz and 8 GB RAM).
 
@@ -298,9 +298,9 @@
 
     - If you just want to search your synonyms, type in "python RunXapian.py" (Parameter "-x" turns on the indexing step, default is "False".)
 
-    - The default location for your full text index database folder is "PubMed2Go/full_text_index/xapian/\<xapian2015\>". You can change this location by using the parameter "-p".
+    - The default location for your full text index database folder is "PubMed2Go/full_text_index/xapian/<xapian2015>". You can change this location by using the parameter "-p".
 
-- For the given example, 10392 lines were generated in "results.csv". Run "python summary.py" to get two CSV files in directory "results". If you have chosen another filename as output from "RunXapian.py", you can do "python summary.py -f \<name_of_input_file.csv\>":
+- For the given example, 10392 lines were generated in "results.csv". Run "python summary.py" to get two CSV files in directory "results". If you have chosen another filename as output from "RunXapian.py", you can do "python summary.py -f <name_of_input_file.csv>":
 
     - Drug synonyms were taken from DrugBank using the exact search query "pancreatic cancer":
 
@@ -312,7 +312,7 @@
 
     - Diseases related to pancreatic cancer have been taken the text given on OMIM, too.
 
-    - "counts_results.csv" shows how many synonyms were found (descending - 64 lines, meaning 64 from a total of 86 search terms). The alternative input filename will be "counts_\<input_file.csv\>".
+    - "counts_results.csv" shows how many synonyms were found (descending - 64 lines, meaning 64 from a total of 86 search terms). The alternative input filename will be "counts_<input_file.csv>".
 
         - Taking into account the drugs, gemcitabine shows the most hits (2907). Erlotinib was found in 311 publications. Other approved drugs like WF10 and hydroxocobalamin were not found. Many investigational drugs were found 1-10 times: R115777, G17DT, hedgehog pathway inhibitor, imexon, GV1001, RP101, MGI-114, and PX-12. No other substances given on DrugBank were identified in this data set.
 
@@ -320,13 +320,13 @@
 
         - Associated diseases like breast cancer, colon cancer, ovarian cancer and diabetes were found 255-919 times.
 
-    - "pmids_results.csv" shows which synonyms co-occur in the same abstract or title, sorted by PubMed-IDs (7500 lines). In case of an alternative input filename, there will be the resulting file "pmids_\<input_file.csv\>".
+    - "pmids_results.csv" shows which synonyms co-occur in the same abstract or title, sorted by PubMed-IDs (7500 lines). In case of an alternative input filename, there will be the resulting file "pmids_<input_file.csv>".
 
 - In case, you want to index the whole PubMed, it can be useful to index blocks of years or every year as a single directory. Like this, it is possible to use multiprocessing and decrease RAM usage. Just run the programme in different shells or on different machines and copy all resulting index folders to the same main directory. The tool "xapian-compact" summarises all generated directories to one full text index:
 
     - http://xapian.org/docs/admin_notes.html#merging-databases
 
-    - xapian-compact -m  \<all input directories to be compressed, separated by space\> \<name of outcoming folder with complete database\>
+    - xapian-compact -m  <all input directories to be compressed, separated by space> <name of outcoming folder with complete database>
 
 
 ## Examples for Connecting Full Text Search and Selection of Data from PostgreSQL
@@ -376,46 +376,46 @@
 
     - Find all substances related to pancreatic cancer, pancreatitis, etc.
 
-        - select * from pubmed.tbl_chemical where lower(name_of_substance) LIKE 'pancreati%'; \-- 180 lines
+        - select * from pubmed.tbl_chemical where lower(name_of_substance) LIKE 'pancreati%'; -- 180 lines
     
     - Find all MeSH terms with the substring "ancreat" and prefixes as well as suffixes.
 
-        - select distinct on (descriptor_name) * from pubmed.tbl_mesh_heading where lower(descriptor_name) LIKE '%ancreat%'; \-- 29 lines
+        - select distinct on (descriptor_name) * from pubmed.tbl_mesh_heading where lower(descriptor_name) LIKE '%ancreat%'; -- 29 lines
 
     - What is the number of published titles in our database?
 
-        - select count(*) from pubmed.tbl_medline_citation; \-- 23258
+        - select count(*) from pubmed.tbl_medline_citation; -- 23258
 
     - How many publications contain an abstract?
 
-        - select count(*) from pubmed.tbl_abstract; \-- 21387
+        - select count(*) from pubmed.tbl_abstract; -- 21387
     
     - Show me all different journals and abbreviations referring to our topic.
 
-        - select distinct on (title, iso_abbreviation) title, iso_abbreviation from pubmed.tbl_journal; \-- 2209 lines
+        - select distinct on (title, iso_abbreviation) title, iso_abbreviation from pubmed.tbl_journal; -- 2209 lines
 
     - What is the number of publications since 1990?
 
-        - select count(*) from pubmed.tbl_journal where pub_date_year <=2000 and pub_date_year >=1990; \-- between 1990 and 2000: 3736 publications
+        - select count(*) from pubmed.tbl_journal where pub_date_year <=2000 and pub_date_year >=1990; -- between 1990 and 2000: 3736 publications
 
-        - select count(*) from pubmed.tbl_journal where pub_date_year <=2010 and pub_date_year >2000; \-- after 2000 until 2010: 9497 publications
+        - select count(*) from pubmed.tbl_journal where pub_date_year <=2010 and pub_date_year >2000; -- after 2000 until 2010: 9497 publications
     
-        - select count(*) from pubmed.tbl_journal where pub_date_year >2010; \-- after 2010: 8461 publications
+        - select count(*) from pubmed.tbl_journal where pub_date_year >2010; -- after 2010: 8461 publications
 
     - What is the number of publications in USA referring to our topic?
 
-        - select count(*) from pubmed.tbl_medline_journal_info where lower(country) = 'united states'; \-- 10010 publications
+        - select count(*) from pubmed.tbl_medline_journal_info where lower(country) = 'united states'; -- 10010 publications
 
     - Take one of the first publications for the query "pancreatic cancer" in the browser on NCBI and check whether this author has other publications, e.g. Bobustuc et al., 2015.
 
-        - select count (*) from pubmed.tbl_author where last_name = 'Bobustuc'; \-- 2
+        - select count (*) from pubmed.tbl_author where last_name = 'Bobustuc'; -- 2
 
 
 ### PostgreSQL and Xapian
 
 - The results of this subsection can be found in "full_text_index/results/results_from_documentation/".
 
-- Try "python find_authors.py" to see an example for processing a PostgreSQL query in Python. Use "python find_authors.py -f \<output_filename\> -d \<name_of_database\>" to specify the name of the output file and the database to connect to. "python find_authors.py -h" shows all adjustable parameters.
+- Try "python find_authors.py" to see an example for processing a PostgreSQL query in Python. Use "python find_authors.py -f <output_filename> -d <name_of_database>" to specify the name of the output file and the database to connect to. "python find_authors.py -h" shows all adjustable parameters.
 
     - Considering the output file "results/authors.csv", Ralph H. Hruban has published the most articles with a number of 258 PubMed-IDs.
 
@@ -423,17 +423,17 @@
 
     - You can check the amount of publications from similiarly written author names in PGAdmin3 and then Helmut Friess is shown as the one with the most publications:
 
-        - select distinct on(fk_pmid) * from pubmed.tbl_author where last_name = 'Friess' and (fore_name = 'H' or fore_name = 'Helmut') order by fk_pmid; \-- 375
+        - select distinct on(fk_pmid) * from pubmed.tbl_author where last_name = 'Friess' and (fore_name = 'H' or fore_name = 'Helmut') order by fk_pmid; -- 375
 
-        - select distinct on(fk_pmid) * from pubmed.tbl_author where last_name = 'Büchler' and (fore_name = 'Markus W' or fore_name = 'M W') order by fk_pmid; \-- 310
+        - select distinct on(fk_pmid) * from pubmed.tbl_author where last_name = 'Büchler' and (fore_name = 'Markus W' or fore_name = 'M W') order by fk_pmid; -- 310
 
-        - select distinct on(fk_pmid) * from pubmed.tbl_author where last_name = 'Hruban' and fore_name = 'Ralph H'; \-- 258
+        - select distinct on(fk_pmid) * from pubmed.tbl_author where last_name = 'Hruban' and fore_name = 'Ralph H'; -- 258
 
     - It is possible that an author name exists twice although different persons are meant. This is not considered here.
 
     - There are examples in which you can only find a collective name:
 
-        - select * from pubmed.tbl_author where last_name is NULL and fore_name is NULL; \-- 273
+        - select * from pubmed.tbl_author where last_name is NULL and fore_name is NULL; -- 273
 
 - Based on this, it is possible to consider whether the author Helmut Friess has published something containing the query terms from the list in "synonyms/pancreatic_cancer.txt":
 
@@ -487,7 +487,7 @@
 
 - By running "python pie_chart_countries.py", the picture "pie_chart_countries_publications.png" is produced from the input file "countries_pancreatic_cancer.csv".
 
-- To get the CSV file, you need to connect to your database, e.g. with "psql -h localhost -d pancreatic_cancer_db -U parser" and type in "\\COPY (SELECT fk_pmid, LOWER(country) FROM pubmed.tbl_medline_journal_info WHERE country IS NOT NULL ORDER BY country ASC) TO \'countries_pancreatic_cancer.csv\' DELIMITER \',\'".
+- To get the CSV file, you need to connect to your database, e.g. with "psql -h localhost -d pancreatic_cancer_db -U parser" and type in "COPY (SELECT fk_pmid, LOWER(country) FROM pubmed.tbl_medline_journal_info WHERE country IS NOT NULL ORDER BY country ASC) TO 'countries_pancreatic_cancer.csv' DELIMITER ','".
 
 - The script calculates the percentages of country names in which the journals given in the PostgreSQL database are published. Fractions below 2 % are summarised to "Others". 
 
@@ -512,11 +512,15 @@
 
 - Running "python get_years.py" generates the same kind of CSV files as provided by the browser search, but it uses the pancreatic cancer data set from this documentation by sending a query to the PubMed2Go PostgreSQL database.
 
+    - Running this script with default parameters selects the user-based Xapian folder "full_text_index_title_text", but it can also be used with the results file in this documentation to reproduce the plot shown here:
+
+    - python get_years.py -x ../../full_text_index/results/results_from_documentation/ -p results.csv
+
 - Based on this, "create_bar_chart.py" without the parameter "-p" generates the bar chart "KRAS_BRCA2_CDKN2A.png".
 
 ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/plots/bar_chart/KRAS_BRCA2_CDKN2A.png)
 
-- The slopes of the BRCA2 and CDKN2A timelines are rather low compared to KRAS, but start much earlier in both plots. There is even a decrease shown for the last three years in the pancreatic cancer data set. The timeline of the gene KRAS shows an exponential growth. One reason for this is its role in the regulation of cell proliferation [Small molecule inhibition of the KRAS-PDEδ interaction impairs oncogenic KRAS signalling. Zimmermann et al. Nature. 2013 May 30;497(7451):638-42. doi: 10.1038/nature12205. Epub 2013 May 22.].
+- The slopes of the BRCA2 and CDKN2A timelines are rather low compared to KRAS, but start earlier in both plots. The timeline of the gene KRAS shows an exponential growth. One reason for this is its role in the regulation of cell proliferation [Small molecule inhibition of the KRAS-PDEδ interaction impairs oncogenic KRAS signalling. Zimmermann et al. Nature. 2013 May 30;497(7451):638-42. doi: 10.1038/nature12205. Epub 2013 May 22.].
 
 - The review on OMIM mentioned in section 5 (http://omim.org/entry/260350?search=%22pancreatic%20cancer%22) provides more information with references showing why and how specific these genes are related to pancreatic cancer.
 
@@ -571,7 +575,7 @@
 
         - http://www.nlm.nih.gov/cgi/mesh/2011/MB_cgi?field=uid&term=D010190
 
-    - PubTator returns two types of infon elements. Therefore, the line "\<!ELEMENT annotation ( infon\*, location\*, text ) \>" had to be changed to "\<!ELEMENT annotation ( infon\*, location\*, text, infon* ) \>".
+    - PubTator returns two types of infon elements. Therefore, the line "<!ELEMENT annotation ( infon*, location*, text ) >" had to be changed to "<!ELEMENT annotation ( infon*, location*, text, infon* ) >".
 
 - If you want to add MeSH term annotations from the PostgreSQL to the file "text_PubTator.xml", you can run the command "python add_BioC_annotation.py -i text_PubTator.xml -o annotated_text_PubTator.xml".
 
@@ -586,6 +590,44 @@
     - http://www.biocreative.org/media/store/files/2013/ProceedingsBioCreativeIV_vol1_.pdf 
 
     - There are also other webservices included as well as BioC natural language preprocessing pipelines in C++ and Java (http://bioc.sourceforge.net).
+
+- PubTator can be used to completly extract genes, diseases, and chemicals from the pancreatic cancer data set. In the case of diseases and chemicals, there are not always identifiers provided for the recognised synonyms. The following commands lead to a new word cloud based on the 150 most frequently occurring entities:
+
+    - Gene and protein NER: python call_PubTator.py -i pubmed_result_complete.txt -o gene_complete.csv -t Gene -f PubTator
+
+    - Disease NER: python call_PubTator.py -i pubmed_result_complete.txt -o disease_complete.csv -t Disease -f PubTator
+
+    - Chemical NER: python call_PubTator.py -i pubmed_result_complete.txt -o chemical_complete.csv -t Chemical -f PubTator
+
+    - File concatenation: cat gene_complete.csv disease_complete.csv chemical_complete.csv > entities_complete.csv
+
+    - Get PubMed IDs, synonyms, and identifieres: python results_PubTator_format.py -i entities_complete.csv -o entities_formatted_identifiers.csv
+
+    - Count entities, summarised by their identifiers: python unify.py -i entities_formatted_identifiers.csv -o entities_formatted_identifiers_unified.csv
+
+    - Generate logarithmic values (first 150 entities): python get_search_terms_log.py -x ../../BioC_export/results_from_documentation -i entities_formatted_identifiers_unified.csv -o counts_entities_identifiers_log.csv
+
+    - Create word cloud: python create_word_cloud.py -i counts_entities_identifiers_log.csv -o cloud_entities_identifiers.png
+
+    ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_entities_identifiers_900.png)
+
+    - This example is based on selecting one synonym per identifier. The script "results_PubTator_format.py" can be used with the parameter "-s" to extend the selection to all synonyms without using the identifiers. In this case, the step of using the script "unify.py" needs to be replaced with the script "summary.py" in the Xapian folder "full_text_index".
+
+- The bar chart shown with manually selected search terms can also be produced with the automatically identified entities from PubTator introduced in this section:
+
+    - python get_years.py -x ../../BioC_export/results_from_documentation/ -p entities_formatted_identifiers.csv -t Entrez_GeneID/search_terms_KRAS.txt -o KRAS
+
+    - python get_years.py -x ../../BioC_export/results_from_documentation/ -p entities_formatted_identifiers.csv -t Entrez_GeneID/search_terms_BRCA2.txt -o BRCA2
+
+    - python get_years.py -x ../../BioC_export/results_from_documentation/ -p entities_formatted_identifiers.csv -t Entrez_GeneID/search_terms_CDKN2A.txt -o CDKN2A
+
+    - python merge.py
+
+    - python create_bar_chart.py 
+
+    ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/plots/bar_chart/KRAS_CDKN2A_BRCA2.png)
+
+    - Based on the search for a larger vocabulary from PubTator using Entrez GeneID numbers, CDKN2A shows more hits than BRCA2 and the identified numbers of abstracts are generally higher.
 
 
 ## Contact
