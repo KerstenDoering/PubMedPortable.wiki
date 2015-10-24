@@ -609,7 +609,7 @@
 
     - Create word cloud: python create_word_cloud.py -i counts_entities_identifiers_log.csv -o cloud_entities_identifiers.png
 
-    ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_entities_identifiers_900.png)
+    ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/documentation/cloud_entities_identifiers_800.png)
 
     - This example is based on selecting one synonym per identifier. The script "results_PubTator_format.py" can be used with the parameter "-s" to extend the selection to all synonyms without using the identifiers. In this case, the step of using the script "unify.py" needs to be replaced with the script "summary.py" in the Xapian folder "full_text_index".
 
