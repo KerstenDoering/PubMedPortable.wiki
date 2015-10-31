@@ -667,8 +667,7 @@
 
         - This has to be done with the other two genes CDKN2A and BRCA2, too. The steps "python merge.py" and "python create_bar_chart.py" lead to the new bar chart "KRAS_CDKN2A_BRCA2.png", manually renamed to "KRAS_CDKN2A_BRCA2_3tools.png" to be distinguishable from the PubTator example. 
 
-    ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/plots/bar_chart/KRAS_CDKN2A_BRCA2_3tools.png)
-
+        ![](https://github.com/KerstenDoering/PubMed2Go/blob/master/plots/bar_chart/KRAS_CDKN2A_BRCA2_3tools.png)
 
         - This approach leads to a higher number of publications for each gene, but shows basically the same tendencies as in the PubTator example.
 
