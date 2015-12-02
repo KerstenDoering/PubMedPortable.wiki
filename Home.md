@@ -147,7 +147,7 @@
     
        - password <press enter, type in password, and press enter, again>
 
-       - q
+       - \q
 
 - Now, you can connect to the standard PostgreSQL database "postgres" with PGAdmin3 or via command-line:
 
