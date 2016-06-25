@@ -141,17 +141,17 @@
 
 - If there is not yet a superuser for the PostgreSQL database, create one with the name of your local account
 
-    - "sudo -u postgres createuser --superuser <user_name>"
+    - "sudo -u postgres createuser --superuser \<user_name>"
 
-    - "sudo -u <user_name> psql template1"
+    - "sudo -u \<user_name> psql template1"
     
-       - password <press enter, type in password, and press enter, again>
+       - password \<press enter, type in password, and press enter, again>
 
        - \q
 
 - Now, you can connect to the standard PostgreSQL database "postgres" with PGAdmin3 or via command-line:
 
-    - "psql -h localhost -d postgres -U <user_name>"
+    - "psql -h localhost -d postgres -U \<user_name>"
 
 
 ### Installation with Docker
@@ -178,35 +178,35 @@
 
     - Open a terminal and type in this command:
 
-        - "sudo docker run -d -v /home/<user_name>/<folder_of_your_choice>/:/export/ -p 9999:5432 bgruening/pubmed2go"
+        - "sudo docker run -d -v /home/\<user_name>/\<folder_of_your_choice>/:/export/ -p 9999:5432 bgruening/pubmed2go"
 
-        - This will create the PostgreSQL folder as well as the full text index database folder within the <folder_of_your_choice>.
+        - This will create the PostgreSQL folder as well as the full text index database folder within the \<folder_of_your_choice>.
 
         - You can see that Docker is running by typing in "sudo docker ps". This will show a randomly generated name for your process.
 
-        - Stopping Docker is possible by doing "sudo docker stop <name>".
+        - Stopping Docker is possible by doing "sudo docker stop \<name>".
 
         - Docker maps your PosgreSQL port "5432" to the port "9999". Now, you can connect to your database with PGAdmin via "localhost", port "9999" and user "parser" with password "parser". If you want to connect via command-line, use this command:
 
             - "psql -h localhost -U parser -p 9999 -d pubmed"
 
-        - If you have created another folder with a name <folder_of_your_choice> and the directory "import_data", you can create another database on port "9998" and another full text index with different data there:
+        - If you have created another folder with a name \<folder_of_your_choice> and the directory "import_data", you can create another database on port "9998" and another full text index with different data there:
 
-            - "sudo docker run -d -v /home/<user_name>/<folder_of_your_choice>/:/export/ -p 9998:5432 bgruening/pubmed2go"
+            - "sudo docker run -d -v /home/\<user_name>/\<folder_of_your_choice>/:/export/ -p 9998:5432 bgruening/pubmed2go"
 
-        - In case of replacing or creating a database on a port that is already used, delete the complete directory <folder_of_your_choice> and repeat the configuration steps.
+        - In case of replacing or creating a database on a port that is already used, delete the complete directory \<folder_of_your_choice> and repeat the configuration steps.
 
 - You can connect to PostgreSQL and Xapian with the programming language of your choice or follow the Python examples given in this documentation. If you want to develop your own text mining pipelines based on your data set of choice, you will have to install the required libraries on your operating system.
 
 - This also means that you need a default PostgreSQL installation on your operating system. Restart a closed Docker session on port "9999" with the command:
 
-    - "sudo docker run -d -v /home/<user_name>/<folder_of_your_choice>/:/export/ -p 9999:5432 bgruening/pubmed2go"
+    - "sudo docker run -d -v /home/\<user_name>/\<folder_of_your_choice>/:/export/ -p 9999:5432 bgruening/pubmed2go"
 
 - It is not recommended to run the PubMedPortable examples or to develop new scripts within the Docker container. If you want to modify the image, use the Docker documentation and this repository:
 
     - https://github.com/bgruening/docker-recipes/tree/master/pubmed2go
 
-- If you want to try the examples given in the section 5 and 8, copy the Xapian directory from the <folder_of_your_choice> into the folder "PubMedPortable/full_text_index/xapian/" from "https://github.com/KerstenDoering/PubMedPortable" and run the Docker container in background. You can completely skip section 4.
+- If you want to try the examples given in the section 5 and 8, copy the Xapian directory from the \<folder_of_your_choice> into the folder "PubMedPortable/full_text_index/xapian/" from "https://github.com/KerstenDoering/PubMedPortable" and run the Docker container in background. You can completely skip section 4.
 
 
 ## Build up a Relational Database in PostgreSQL
@@ -253,7 +253,7 @@
 
         - "python PubMedParser.py -i data/pancreatic_cancer/ -d pancreatic_cancer_db -p 3"
 
-    - If you receive an error concerning too many database connections, make sure that you use the latest version of SQLAlchemy. In earlier versions, sometimes the database connections were closed by the programme, but still remained open for some seconds, preventing the new programme to open a new connection. You can also increase the number of possible connections to your PostgreSQL server that can be opened (Ubuntu: "max_connections = <type in number>" in "/etc/postgresql/<version number>/main/postgresql.conf").
+    - If you receive an error concerning too many database connections, make sure that you use the latest version of SQLAlchemy. In earlier versions, sometimes the database connections were closed by the programme, but still remained open for some seconds, preventing the new programme to open a new connection. You can also increase the number of possible connections to your PostgreSQL server that can be opened (Ubuntu: "max_connections = \<type in number>" in "/etc/postgresql/\<version number>/main/postgresql.conf").
 
     - For one file with around 272 MB this takes around 10 min (only one processor can be used). For the same amount of data split into files with only 100 PubMed-IDs (use "generate_efetch.py") it takes around 3 min with 4 processors (2,83 GHz and 8 GB RAM).
 
@@ -298,9 +298,9 @@
 
     - If you just want to search your synonyms, type in "python RunXapian.py" (Parameter "-x" turns on the indexing step, default is "False".)
 
-    - The default location for your full text index database folder is "PubMedPortable/full_text_index/xapian/<xapian2015>". You can change this location by using the parameter "-p".
+    - The default location for your full text index database folder is "PubMedPortable/full_text_index/xapian/\<xapian2015>". You can change this location by using the parameter "-p".
 
-- For the given example, 10392 lines were generated in "results.csv". Run "python summary.py" to get two CSV files in directory "results". If you have chosen another filename as output from "RunXapian.py", you can do "python summary.py -f <name_of_input_file.csv>":
+- For the given example, 10392 lines were generated in "results.csv". Run "python summary.py" to get two CSV files in directory "results". If you have chosen another filename as output from "RunXapian.py", you can do "python summary.py -f \<name_of_input_file.csv>":
 
     - Drug synonyms were taken from DrugBank using the exact search query "pancreatic cancer":
 
@@ -312,7 +312,7 @@
 
     - Diseases related to pancreatic cancer have been taken the text given on OMIM, too.
 
-    - "counts_results.csv" shows how many synonyms were found (descending - 64 lines, meaning 64 from a total of 86 search terms). The alternative input filename will be "counts_<input_file.csv>".
+    - "counts_results.csv" shows how many synonyms were found (descending - 64 lines, meaning 64 from a total of 86 search terms). The alternative input filename will be "counts_\<input_file.csv>".
 
         - Taking into account the drugs, gemcitabine shows the most hits (2907). Erlotinib was found in 311 publications. Other approved drugs like WF10 and hydroxocobalamin were not found. Many investigational drugs were found 1-10 times: R115777, G17DT, hedgehog pathway inhibitor, imexon, GV1001, RP101, MGI-114, and PX-12. No other substances given on DrugBank were identified in this data set.
 
@@ -320,13 +320,13 @@
 
         - Associated diseases like breast cancer, colon cancer, ovarian cancer and diabetes were found 255-919 times.
 
-    - "pmids_results.csv" shows which synonyms co-occur in the same abstract or title, sorted by PubMed-IDs (7500 lines). In case of an alternative input filename, there will be the resulting file "pmids_<input_file.csv>".
+    - "pmids_results.csv" shows which synonyms co-occur in the same abstract or title, sorted by PubMed-IDs (7500 lines). In case of an alternative input filename, there will be the resulting file "pmids_\<input_file.csv>".
 
 - In case, you want to index the whole PubMed, it can be useful to index blocks of years or every year as a single directory. Like this, it is possible to use multiprocessing and decrease RAM usage. Just run the programme in different shells or on different machines and copy all resulting index folders to the same main directory. The tool "xapian-compact" summarises all generated directories to one full text index:
 
     - http://xapian.org/docs/admin_notes.html#merging-databases
 
-    - xapian-compact -m  <all input directories to be compressed, separated by space> <name of outcoming folder with complete database>
+    - xapian-compact -m  \<all input directories to be compressed, separated by space> \<name of outcoming folder with complete database>
 
 
 ## Examples for Connecting Full Text Search and Selection of Data from PostgreSQL
@@ -415,7 +415,7 @@
 
 - The results of this subsection can be found in "full_text_index/results/results_from_documentation/".
 
-- Try "python find_authors.py" to see an example for processing a PostgreSQL query in Python. Use "python find_authors.py -f <output_filename> -d <name_of_database>" to specify the name of the output file and the database to connect to. "python find_authors.py -h" shows all adjustable parameters.
+- Try "python find_authors.py" to see an example for processing a PostgreSQL query in Python. Use "python find_authors.py -f \<output_filename> -d \<name_of_database>" to specify the name of the output file and the database to connect to. "python find_authors.py -h" shows all adjustable parameters.
 
     - Considering the output file "results/authors.csv", Ralph H. Hruban has published the most articles with a number of 258 PubMed-IDs.
 
