@@ -145,7 +145,7 @@
 
     - "sudo -u \<user_name> psql template1"
     
-       - password \<press enter, type in password, and press enter, again>
+       - \password \<press enter, type in password, and press enter, again>
 
        - \q
 
