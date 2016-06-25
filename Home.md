@@ -223,7 +223,7 @@
 
     - GRANT ALL PRIVILEGES ON DATABASE pancreatic_cancer_db to parser;
 
-    - q
+    - \q
 
 - Now you can create a schema "pubmed" as user "parser". You will be asked to enter your password "parser" here:
 
