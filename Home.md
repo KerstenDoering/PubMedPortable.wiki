@@ -339,6 +339,8 @@
 
     - xapian-compact -m  \<all input directories to be compressed, separated by space> \<name of outcoming folder with complete database>
 
+    - Using Ubuntu, this tool might have to be installed additionally with "sudo apt install xapian-tools".
+
 
 ## Examples for Connecting Full Text Search and Selection of Data from PostgreSQL
 
