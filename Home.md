@@ -700,7 +700,7 @@
 
 - The four files articles.txt.0-9A-B.tar.gz, articles.txt.C-H.tar.gz, articles.txt.I-N.tar.gz, and articles.txt.O-Z.tar.gz contain all available PMC full text articles in plain text format.
 
-- In some cases, the authors did not allow a download of their article in text format. This is also true for the available XML downloads and the ID Converter API (http://www.ncbi.nlm.nih.gov/pmc/tools/id-converter-api/).
+- In more than half of all PMC articles, the authors did not allow a download of their article in text format. This is also true for the available XML downloads and the ID Converter API (http://www.ncbi.nlm.nih.gov/pmc/tools/id-converter-api/).
 
 - This section considers the insertion of a PMC-PubMed-ID mapping of all available IDs in PostgreSQL, the indexing of all downloaded PMC articles in Xapian, and the insertion of the articles without further formatting in PostgreSQL.
 
