@@ -685,7 +685,7 @@
     - The example of using PubTator, DNorm, and GeneTUKit illustrates, that the infrastructure of PubMedPortable can be easily extended to combine different data formats (PubTator, BioC, and pseudo XML format), being independent from a Web service, but making use of it, if desired.
 
 
-## Indexing of PMC articles
+## Indexing of PMC Articles
 
 
 ### Introduction
@@ -711,7 +711,7 @@
 - The file file_list.txt contains a mapping of the downloaded article names to PMC IDs (http://www.ncbi.nlm.nih.gov/pmc/tools/ftp/), which is also stored in PostgreSQL.
 
 
-### Get PMC files
+### Get PMC Files
 
 - Create a directory files in your PMC folder in the GitHub project and download the 4 PMC article archives, if you want to index all of them as shown here for the first gzip file:
 
