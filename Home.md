@@ -801,7 +801,6 @@
 
 - TaggerOne can be trained to be used highlight any entity type. The publication shows benchmarked results for chemicals and diseases. 
 
-![](https://github.com/KerstenDoering/PubMedPortable/blob/master/documentation/NER_table_wiki.png)
 
 - Please, check the documentation folder to get this table with linked referenfes.
 
