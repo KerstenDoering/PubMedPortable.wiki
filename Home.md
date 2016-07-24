@@ -106,7 +106,7 @@
 
 - To install the Fedora packages use the following command. It will install all required packages:
 
-    - "sudo -E yum install python python-xappy python-sqlalchemy python-psycopg2 postgresql postgresql-server postgresql-contrib"
+    - "sudo -E dnf install python python-xappy python-sqlalchemy python-psycopg2 postgresql postgresql-server postgresql-contrib"
 
 - To enable PostgreSQL in Fedora, use the following steps: 
 
@@ -128,7 +128,7 @@
 
         - "grep postgres /var/log/audit/audit.log | audit2allow -M mypol"
 
-    - Then you can do this:
+    - Then you can do this (this is also required upto Fedora 23):
 
         - "sudo semodule -i mypol.pp"
 
@@ -788,6 +788,187 @@
     - This script rather serves as a guidline how to get the search results and should be adapted to the methods already described.
 
 - The scripts which generated the results described in the other chapters can be adapted to be used with the data processed in this section.
+
+## Named Entity Recognition Tools
+
+- The following table shows named entity recognition tools. Many stand-alone and web service applications are available. Therefore, the overview cannot be considered as complete.
+
+- There will be new publications from every BioCreative challenge (http://www.biocreative.org).
+
+- The first 5 applications can be used easily as a web service with the PubMedPortable script call_PubTator.py (Wei et al.). 
+
+- DNORM was used as a stand-alone tool in the wiki section "Examples for Using BioC and PubTator".
+
+- TaggerOne can be trained to be used highlight any entity type. The publication shows benchmarked results for chemicals and diseases. 
+
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| Tool Name                 | Entities                                      | Availability                     | Authors                          |
++===========================+===============================================+==================================+==================================+
+| `GNormPlus`_              | genes/proteins                                | stand-alone tool and web service | `Wei et al., 2015`_              |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `DNorm`_                  | diseases/species/taxonomy                     | stand-alone tool and web service | `Leaman et al., 2013`_           |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `tmChem`_                 | drugs/chemicals                               | stand-alone tool and web service | `Leaman et al., 2014`_           |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `tmVar`_                  | mutations/diseases                            | stand-alone tool and web service | `Wei et al., 2013`_              |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `SR4GN`_                  | species/genes                                 | stand-alone tool and web service | `Wei et al., 2012`_              |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `GNAT`_                   | genes/proteins                                | stand-alone tool and web service | `Hakenberg, J. et al. 2010`_     |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `LINNAEUS`_               | species/taxonomy                              | stand-alone tool and web service | `Gerner et al., 2010`_           |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `TaxonGrab`_              | species/taxonomy                              | stand-alone tool                 | `Moritz et al., 2005`_           |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `Whatizit`_               | species/taxonomy                              | web service                      | `Rebholz-Schuhmann et al., 2008`_|
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `MutationFinder(BioNLP)`_ | mutations                                     | standalone tool                  | `Caporaso et al., 2007`_         |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `CTD`_                    | genes/proteins/chemicals/protein interactions | web service                      | `Wiegers et al., 2014`_          |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `Reflect`_                | proteins/chemicals                            | stand-alone tool and web service | `Pafilis et al., 2009`_          |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `TaggerOne`_              | chemicals/diseases                            | web service                      | `Leanman et al., 2016`_          |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+| `CD-REST`_                | chemicals/diseases                            | web service                      | `Xu et al., 2016`_               |
++---------------------------+-----------------------------------------------+----------------------------------+----------------------------------+
+
+.. _GNormPlus: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/#GNormPlus
+.. _DNorm: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/#DNorm
+.. _tmChem: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/#tmChem
+.. _tmVar: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/#tmVar
+.. _SR4GN: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/#SR4GN
+.. _GNAT: http://gnat.sourceforge.net/
+.. _LINNAEUS: http://linnaeus.sourceforge.net/
+.. _TaxonGrab: https://sourceforge.net/projects/taxongrab/
+.. _Whatizit: http://www.ebi.ac.uk/webservices/whatizit/helpws.jsp;jsessionid=9243A71262F8873CA40FE4DD4DDB18A0
+.. _MutationFinder(BioNLP): http://bionlp.sourceforge.net/
+.. _CTD: http://ctdbase.org/
+.. _Reflect: http://gnat.sourceforge.net/
+.. _TaggerOne: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/demo/TaggerOne/demo.cgi
+.. _CD-REST: http://clinicalnlptool.com/cdr/cdr.html
+.. _Wei et al., 2015: http://dx.doi.org/10.1155/2015/918710
+.. _Leaman et al., 2013: https://dx.doi.org/10.1093/bioinformatics/btt474
+.. _Leaman et al., 2014: https://dx.doi.org/10.1186/1758-2946-7-S1-S3
+.. _Wei et al., 2013: https://dx.doi.org/10.1093/bioinformatics/btt156
+.. _Wei et al., 2012: http://dx.doi.org/10.1371/journal.pone.0038460
+.. _Hakenberg, J. et al. 2010: https://dx.doi.org/10.1093/bioinformatics/btr455
+.. _Gerner et al., 2010: https://dx.doi.org/10.1186/1471-2105-11-85
+.. _Koning et al., 2005: http://dx.doi.org/10.17161/bi.v2i0.17
+.. _Rebholz-Schuhmann et al., 2008: https://dx.doi.org/10.1093/bioinformatics/btm557
+.. _Caporaso et al., 2007: https://dx.doi.org/10.1093/bioinformatics/btm235
+.. _Wiegers et al., 2014: https://dx.doi.org/10.1093/database/bau050
+.. _Pafilis et al., 2009: https://dx.doi.org/doi:10.1038/nbt0609-508
+.. _Leanman et al., 2016: https://dx.doi.org/10.1093/bioinformatics/btw343
+.. _Xu et al., 2016: https://dx.doi.org/10.1093/database/baw036
+
+
+## Lucene as an Alternative to Xapian
+
+- There is no contradiction in using Xapian or Lucene. We wanted to build a full text index with only a few lines of code in Python, based on an easy installation. Therefore, we chose Xapian.
+
+- Our workflows and use cases were generated with Python code. Lucene can also be called in Python via PyLucene.
+
+- To illustrate this modularity, we created a minimalistic indexing and searching example. The examples were inspired by the following sources:
+
+    - IndexFiles.py, SearchFiles.py, and FacetExample.py in http://svn.apache.org/viewvc/lucene/pylucene/trunk/samples
+
+    - http://graus.co/blog/pylucene-4-0-in-60-seconds-tutorial
+
+    - http://blog.intelligencecomputing.io/tags/pylucene
+
+- Of course, you are free to use Lucene completely in Java - this is just a basic tutorial to simplify the first steps in indexing and searching with PyLucene.
+
+
+### Installation
+
+- The installation steps on the official PyLucene page (http://lucene.apache.org/pylucene/install.html) did not work straigt forward in Ubuntu 16 LTS.
+
+- This section is considered as an alternative to Xapian. Therefore, the installation steps are not part of the general introduction to installation requirements of PubMedPortable.
+
+- Install the following packages using the official Ubuntu sources ("apt-get install" or "sudo synaptic").
+
+    - jcc 
+
+    - python-all-dev
+
+- The official PyLucene instruction state that you should use the JCC SVN version (http://lucene.apache.org/pylucene/jcc/install.html).
+
+- If the Ubuntu default package "jcc" does not work, try the following steps (as described in the official documentation).
+
+    - svn jcc
+
+    - pushd jcc (changes into your jcc directory)
+
+    - edit your java path if your receive an error (e.g. 'linux2': '/usr/lib/jvm/java-8-openjdk-amd64',)
+
+    - python setup.py build
+
+    - sudo python setup.py install
+
+    - popd
+
+- Download PyLucene, e.g. from http://apache.lauf-forum.at/lucene/pylucene (version 4.9.0.0 used in this section).
+
+- Change into unzipped directory and edit Makefile by deleting the comment characters in lines 93-97:
+
+    PREFIX_PYTHON=/usr
+
+    ANT=JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 /usr/bin/ant
+
+    PYTHON=$(PREFIX_PYTHON)/bin/python
+
+    JCC=$(PYTHON) -m jcc --shared
+
+    NUM_FILES=8
+
+
+- Execute the following commands in your terminal (in the PyLucene folder):
+
+    - make
+
+    - make test (any errors?)
+
+    - sudo make install
+
+- You should be able to do "import lucene" now, e.g. in IPython.
+
+
+### Usage
+
+- The PubMedPortable examples index.py and search.py can be modified to be included in the script "PubMedXapian.py" using Xapian with the functions "buildIndexWithArticles(articles)" and "findPMIDsWithSynonyms(synonyms)".
+
+- The script index.py creates a Lucene folder "lucene_index.Index" and adds two documents with the fields "Title" and "Abstract".
+
+- If your installation worked fine, you will see the output "Indexed 2 documents.".
+
+- The option "Field.Store.YES" can be considered analogously to the Xapian option "xappy.FieldActions.STORE_CONTENT" in PubMedXapian.py. 
+
+    - Enabling this option means, that you can inspect the source of your matching document directly.
+
+    - This increases your index size. Alternatively, you can query the sources from your PostgreSQL database.
+
+- The script search.py shows two queries. The first query matches both documents, because it searches with "OR" in the fields "Title" and "Abstract".
+
+- The second query in search.py matches only the first document because of the condition "AND".
+
+- You should see the following output:
+
+    Searching for 'text' with OR two match both documents:
+
+    2 total matching documents.
+
+    title: text of title1 , abstract: abstract1 has many words, e.g. hellow world can be the text
+
+    title: title2 , abstract: text of abstract2
+
+    Searching for 'text' with OR two match only the first document:
+
+    1 total matching documents.
+
+    title: text of title1 , abstract: abstract1 has many words, e.g. hellow world can be the text
+
+- The usage of PyLucene seems to be simple as well, but the installation can be more difficult. Considering advanced tasks in PyLucene, Java knowledge is clearly an advantage to find and make use of the range of packages and functions.
 
 
 ## Contact
