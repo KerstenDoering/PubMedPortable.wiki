@@ -204,7 +204,7 @@
 
         - If you want to check which version of a software is installed, you open your container first and run "pip freeze" or you can execute e.g. the following command: 
 
-        - sudo docker run -it bgruening/pubmedportable python -c 'import sqlalchemy; print sqlalchemy.\__version\__'
+        - sudo docker run -it bgruening/pubmedportable python -c 'import sqlalchemy; print sqlalchemy.\_\_version\_\_'
 
         - In case of replacing or creating a database on a port that is already used, delete the complete directory \<folder_of_your_choice> and repeat the configuration steps.
 
