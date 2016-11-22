@@ -202,7 +202,9 @@
 
             - "startup" will initialize the building process in your docker container.
 
-        - If you want to check which version of a software is installed, you open your container first and run "pip freeze" or you can execute e.g. "sudo docker run -it bgruening/pubmedportable python -c 'import sqlalchemy; print sqlalchemy.__version__'".
+        - If you want to check which version of a software is installed, you open your container first and run "pip freeze" or you can execute e.g. the following command: 
+
+        - sudo docker run -it bgruening/pubmedportable python -c 'import sqlalchemy; print sqlalchemy.\__version\__'
 
         - In case of replacing or creating a database on a port that is already used, delete the complete directory \<folder_of_your_choice> and repeat the configuration steps.
 
@@ -214,7 +216,7 @@
 
 - It is not recommended to run the PubMedPortable examples or to develop new scripts within the Docker container. If you want to modify the image, use the Docker documentation and this repository:
 
-    - https://github.com/bgruening/docker-recipes/tree/master/pubmed2go
+    - https://github.com/bgruening/docker-recipes/tree/master/pubmedportable
 
 - If you want to try the examples given in the section 5 and 8, copy the Xapian directory from the \<folder_of_your_choice> into the folder "PubMedPortable/full_text_index/xapian/" from "https://github.com/KerstenDoering/PubMedPortable" and run the Docker container in background. You can completely skip section 4.
 
